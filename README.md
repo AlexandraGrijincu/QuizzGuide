@@ -24,6 +24,40 @@ P7. Învățare și evaluare educațională. Quiz-uri, planuri de studiu, bănci
 - Grijincu Alexandra-Ștefania (alexandra.grijincu05@e-uvt.ro)
   - Frontend developer
 
+## Prototipul funcțional
+
+### **Funcționalități implementate:**
+- Înregistarea și logarea, fie ca profesor sau ca elev.
+- Crearea unui quiz de către profesor.
+- Vizionalizarea quiz-urilor create.
+
+### Tehnologii folosite:
+Backend: Spring Boot
+
+Frontend: HTML, CSS, JavaScript
+
+Bază de date: PostgreSQL
+
+### Instrucțiuni de instalare
+
+#### Necesități:
+- **Java JDK 17**
+- **Maven**
+- **PostgreSQL**
+- **Git**
+- **Visual Studio Code sau IntelliJ IDEA**
+#### Etape de instalare
+- Clonează repozitory local: `git clone https://github.com/AlexandraGrijincu/QuizzGuide`
+- Crează în PostgreSQL cu ajutorul lui pgAdmin o bază de date `CREATE DATABASE quizz;`
+- Deschide fișierul `backend/quiz/src/main/resources/application.properties` și actualizează credențialele folosite în PostgreSQL
+- Rulează aplicația backend-ul Spring Boot
+  - Pentru **VS Code**: cu ajutorul extensiei Spring Boot Extension Pack se va folosi panoul **Spring Boot Dashboard**
+  - Pentru **IntelliJ IDEA**: rulează `QuizApplication.java`
+- Rularea frontend-ului
+  - Pentru **VS Code**: cu ajutorul extensiei Live Server, click dreapta pe `Login.html` open with Live Server
+  - Pentru **IntelliJ IDEA**: click dreapta `Login.html` open with browser  
+
+## Propuneri
 ### **Funcționalități principale propuse:**
  - **Obligatorii:**
    - Crearea și publicarea quiz-urilor. Profesorul creează un quiz cu mai multe întrebări, alege elevii care îl pot vedea și îl publică. Rezultat: elevii selectați văd quiz-ul în lista lor.
@@ -48,3 +82,4 @@ Bază de date: PostgreSQL
 - [Diagrama și descrierea arhitecturii aplicației](docs/architecture.md)
 - [Modelul preliminar de date](docs/data-model.md)
 - [Justificarea tehnologiilor, strategia de versionare, planul de implementare](docs/implementation-plan.md)
+- [Scenarii de testare](docs/testing.md)
