@@ -9,7 +9,6 @@ import com.example.quiz.repository.UserRepository;
 import java.util.Collections;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,6 +24,8 @@ import com.example.quiz.model.Quizz;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.GetMapping;
+
 
 
 @RestController 
@@ -75,5 +76,16 @@ public class QuizzController {
         }
         return new AddQuizzResponse(true, "Quizul a fost adaugat cu succes", savedQuizz.getIdquizzuri());
     }
+    // Get quizuri unui profesor dupa idul lui
+    @GetMapping("/teachers/{idusers}")
+    public List<Quizz> getTeacherQuizz(@PathVariable int idusers) {
+        return quizzRepository.findByIdusers(idusers);
+    }
+    // Get toate quizurile
+    @GetMapping("/all")
+    public List<Quizz> getMethodName() {
+        return quizzRepository.findAll();
+    }
+    
     
 }
