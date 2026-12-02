@@ -200,12 +200,21 @@ body {
 }
 
 
-/*mesajul verde "Cont creat cu succes!"*/
+/*mesajele de raspuns*/
 .ok {
     text-align: center;
     margin-top: 14px;
     font-size: .8rem;
+}
+
+/*mesajul de succes*/
+.ok.success {
     color: #1c7a4c;
+}
+
+/*mesajul de eroare*/
+.ok.error {
+    color: var(--err);
 }
 
 

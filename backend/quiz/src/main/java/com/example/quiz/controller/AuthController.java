@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.web.bind.annotation.CrossOrigin;
 import com.example.quiz.repository.UserRepository;
 import com.example.quiz.dto.LoginRequest;
 import com.example.quiz.dto.LoginResponse;
@@ -15,6 +15,7 @@ import java.util.regex.Pattern;
 
 @RestController 
 @RequestMapping("/auth")
+@CrossOrigin(origins = "http://localhost:63342")
 public class AuthController {
     private final UserRepository userRepository;
     public AuthController(UserRepository userRepository) {
@@ -48,6 +49,7 @@ public class AuthController {
                 return new LoginResponse(false, "Rolul trebuie sa fie pupil sau teacher",null,0);
             }
             User newUser = new User();
+            newUser.setUsername(request.getUsername());
             newUser.setEmail(request.getEmail());
             newUser.setPassword(request.getPassword());
             newUser.setRol(rol.toLowerCase());

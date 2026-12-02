@@ -4,6 +4,7 @@ public class RegisterRequest {
     private String email;
     private String password;
     private String rol;
+    private String username;
 
     public String getEmail() {
         return email;
@@ -27,5 +28,12 @@ public class RegisterRequest {
 
     public void setRol(String rol) {
         this.rol = rol;
+    }
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 }

@@ -22,6 +22,10 @@ public class User {
     @Column(nullable = false)
     private String rol;
 
+    @Column(nullable = false)
+    private String username;
+
+
     public int getIdusers() {
         return idusers;
     }
@@ -45,5 +49,12 @@ public class User {
     }
     public void setRol(String rol) {
         this.rol = rol;
+    }
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 }
