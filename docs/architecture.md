@@ -1,7 +1,21 @@
 # Diagrama de arhitectura
 <img width="1310" height="731" alt="Diagrama" src="https://github.com/user-attachments/assets/59e163c1-ead5-4878-ac79-eda22261ddff" />
 
-### Descrierea arhitecturii
+# Componente implementate
+
+### Backend
+AuthController care gestionează cererile de autentificare ale utilizatorilor.
+QuizzController care primește cereri HTTP de tip JSON.
+QuizzController momentan are funcționalitățile de a crea un quiz și de a vizualiza toate quiz-urile și vizualizarea quiz-urilor unui profesor.
+
+### Frontend
+Utilizatorul poate interacționa cu autentificarea. Dacă utilizatorul este profesor acesta poate să creeze un quiz și să vizualizeze quiz-urile sale.
+
+Conexiunea se realizează prin cererile de tip HTTP de la frontend la backend.
+#### Persistența datelor
+În baza de date PostgreSQL sunt stocate date despre utilizatori și quiz-uri.
+
+# Descrierea arhitecturii
 
 Această diagramă este arhitectura aplicației QuizzGuide. Aplicația este structurată în două medii principale.
 #### Frontend
