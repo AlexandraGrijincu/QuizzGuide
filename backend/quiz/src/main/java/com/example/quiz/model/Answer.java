@@ -1,0 +1,41 @@
+package com.example.quiz.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity 
+@Table(name = "answer")
+public class Answer {
+    @Id 
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int idanswer;
+
+    private int idquestion;
+    private String text;
+    private boolean correct;
+
+    public int getIdanswer(){
+        return idanswer;
+    }
+    public int getIdquestion(){
+        return idquestion;
+    }
+    public void setIdquestion(int idquestion){
+        this.idquestion = idquestion;
+    }
+    public String getText(){
+        return text;
+    }
+    public void setText(String text){
+        this.text = text;
+    }
+    public boolean isCorrect(){
+        return correct;
+    }
+    public void setCorrect(boolean correct){
+        this.correct = correct;
+    }
+}
