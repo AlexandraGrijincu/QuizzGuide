@@ -1,9 +1,12 @@
 package com.example.quiz.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity 
@@ -12,12 +15,15 @@ public class Question {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idquestion;
-    
+    @Column(name = "idquizzuri", insertable = false, updatable = false)
     private int idquizzuri;
 
     private String text;
     private String feedback;
 
+    @ManyToOne
+    @JoinColumn(name = "idquizzuri", nullable = false)
+    private Quizz quizz;
     public int getIdquestion(){
         return idquestion;
     }

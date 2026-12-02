@@ -1,9 +1,14 @@
 package com.example.quiz.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity 
@@ -14,9 +19,11 @@ public class Quizz {
     private int idquizzuri;
 
     private int idusers;
-
     private String nume;
-
+    
+    @OneToMany(mappedBy = "quizz", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Question> questions = new ArrayList<>();
+    
     public int getIdquizzuri(){
         return idquizzuri;
     }
