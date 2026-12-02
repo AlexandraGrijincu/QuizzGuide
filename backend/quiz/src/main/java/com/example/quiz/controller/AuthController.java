@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
 
 @RestController 
 @RequestMapping("/auth")
-@CrossOrigin(origins = "http://localhost:63342")
+@CrossOrigin(origins = "*")
 public class AuthController {
     private final UserRepository userRepository;
     public AuthController(UserRepository userRepository) {
@@ -25,12 +25,12 @@ public class AuthController {
     public LoginResponse login(@RequestBody LoginRequest request) {
         User user = userRepository.findByEmail(request.getEmail());
         if(user == null){
-            return new LoginResponse(false, "Email not found",null,0);
+            return new LoginResponse(false, "Parola sau Emailul este greșit",null,0);
         }
         if(!user.getPassword().equals(request.getPassword())){
-            return new LoginResponse(false, "Wrong password",null,0);
+            return new LoginResponse(false, "Parola sau Emailul este greșit",null,0);
         }
-        return new LoginResponse(true, "Login succesful",user.getRol(),user.getIdusers());
+        return new LoginResponse(true, "Logare reușită",user.getRol(),user.getIdusers());
     }
     @PostMapping("/register")
     public LoginResponse register(@RequestBody RegisterRequest request) {
@@ -47,6 +47,10 @@ public class AuthController {
             String rol = request.getRol();
             if(rol == null || (!rol.equalsIgnoreCase("pupil") && !rol.equalsIgnoreCase("teacher"))){
                 return new LoginResponse(false, "Rolul trebuie sa fie pupil sau teacher",null,0);
+            }
+            String username = request.getUsername();
+            if(username == null){
+                return new LoginResponse(false, "Trebuie introdus un nume de utilizator", null, 0);
             }
             User newUser = new User();
             newUser.setUsername(request.getUsername());
