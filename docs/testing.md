@@ -47,3 +47,51 @@
 - crearea unui quiz când serverul este oprit
   - date de probă: backend-ul oprit, quiz valid completat
   - rezultate: Aplicația afișează pe ecran „Nu s-a putut realiza conexiunea cu serverul.”
+  ## Testare Postman
+```
+POST http://localhost:8080/quizzes/1
+{
+    "nume": "Java Basics",
+    "questions": [
+        {
+            "text": "What keyword is used to inherit a class in Java?",
+            "feedback": "Classes use 'extends', while interfaces use 'implements'.",
+            "answers": [
+                { "text": "extends", "correct": true },
+                { "text": "implements", "correct": false },
+                { "text": "inherits", "correct": false }
+            ]
+        },
+        {
+            "text": "Which primitive type holds true/false?",
+            "feedback": "Java uses the full word 'boolean'.",
+            "answers": [
+                { "text": "bool", "correct": false },
+                { "text": "boolean", "correct": true }
+            ]
+        }
+    ]
+}
+```
+```
+POST http://localhost:8080/auth/register
+{
+    "email": "test3@test.com",
+    "password": "1234",
+    "username": "Hello",
+    "rol": "teacher"
+}
+```
+```
+POST http://localhost:8080/auth/login
+{
+    "email": "prof@example.com",
+    "password": "1234"
+}
+```
+```
+GET http://localhost:8080/quizzes/teachers/1
+```
+```
+GET http://localhost:8080/quizzes/all
+```
