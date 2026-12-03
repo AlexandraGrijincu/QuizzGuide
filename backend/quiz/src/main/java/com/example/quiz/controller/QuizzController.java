@@ -9,6 +9,7 @@ import com.example.quiz.repository.UserRepository;
 import java.util.Collections;
 import java.util.List;
 
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,9 +29,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 
 
-@RestController 
+@RestController
 @RequestMapping("/quizzes")
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "http://localhost:63342")
 public class QuizzController {
     private QuizzRepository quizzRepository;
     private QuestionRepository questionRepository;
@@ -44,6 +45,8 @@ public class QuizzController {
         this.userRepository = userRepository;
     }
 
+    // @Transactional = quizul, intrebarile si raspunsurile se salveaza impreuna; daca ceva da eroare, nu ramane nimic salvat pe jumatate
+    @Transactional
     @PostMapping("/{idusers}")
     public AddQuizzResponse addQuizz(@PathVariable int idusers, @RequestBody AddQuizzRequest request) {
         if (!userRepository.existsById(idusers)){
@@ -59,7 +62,7 @@ public class QuizzController {
         if (request.getQuestions() != null) {
             for (QuestionRequest qReq : request.getQuestions()) {
                 Question question = new Question();
-                question.setIdquizzuri(savedQuizz.getIdquizzuri());
+                question.setQuizz(savedQuizz);   // legam intrebarea de quiz prin obiect (nu prin id)
                 question.setText(qReq.getText());
                 question.setFeedback(qReq.getFeedback());
                 Question savedQuestion = questionRepository.save(question);
@@ -67,7 +70,7 @@ public class QuizzController {
                 List<AnswerRequest> answers = qReq.getAnswers() != null ? qReq.getAnswers() : Collections.emptyList();
                 for (AnswerRequest aReq : answers) {
                     Answer answer = new Answer();
-                    answer.setIdquestion(savedQuestion.getIdquestion());
+                    answer.setQuestion(savedQuestion);   // legam raspunsul de intrebare prin obiect (nu prin id)
                     answer.setText(aReq.getText());
                     answer.setCorrect(aReq.isCorrect());
                     answerRepository.save(answer);
@@ -86,6 +89,6 @@ public class QuizzController {
     public List<Quizz> getMethodName() {
         return quizzRepository.findAll();
     }
-    
-    
+
+
 }

@@ -9,10 +9,10 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-@Entity 
+@Entity
 @Table(name = "answer")
 public class Answer {
-    @Id 
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idanswer;
     @Column(name = "idquestion", insertable = false, updatable = false)
@@ -22,7 +22,7 @@ public class Answer {
     @ManyToOne
     @JoinColumn(name = "idquestion", nullable = false)
     private Question question;
-    
+
     public int getIdanswer(){
         return idanswer;
     }
@@ -43,5 +43,9 @@ public class Answer {
     }
     public void setCorrect(boolean correct){
         this.correct = correct;
+    }
+    // setter pentru relatia cu intrebarea (acesta lipsea: fara el campul "question" ramanea null la salvare)
+    public void setQuestion(Question question){
+        this.question = question;
     }
 }

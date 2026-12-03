@@ -179,6 +179,25 @@ body {
 }
 
 
+/*textul de jos: "Nu ai cont? Inregistreaza-te"*/
+.switch {
+    text-align: center;
+    margin-top: 18px;
+    font-size: .78rem;
+    color: var(--muted);
+}
+
+/*linkul "Inregistreaza-te"*/
+.switch a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
+
 
 
 

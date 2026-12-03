@@ -1,0 +1,299 @@
+:root {
+    --blue: #1f4e8c;   /* albastrul din titlu, butoane si raspunsul corect */
+    --text: #2b3a55;   /* culoarea textului */
+    --muted: #8a93a6;  /* gri pentru placeholder si butoane discrete */
+    --err: #d33a4f;    /* rosu pentru erori */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/*poza de fundal (marmura), fixa cand dai scroll*/
+body {
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--text);
+    background: #d9cfe8 url('../img/fundal1.png') center/cover no-repeat fixed;
+}
+
+/*bara alba de sus*/
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;    /* titlul in stanga, butoanele in dreapta */
+    flex-wrap: wrap;                   /* pe ecran mic butoanele trec pe randul urmator */
+    gap: 14px;
+    padding: 18px 5%;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(50, 50, 100, .18);
+}
+
+/*titlul QuizzGuide*/
+.brand {
+    font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+    font-weight: 600;
+    color: var(--blue);
+}
+
+/*grupul de butoane de sus*/
+.nav {
+    display: flex;
+    gap: 14px;
+}
+
+/*butoanele albastre rotunjite*/
+.pill {
+    display: inline-block;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;             /* scoate sublinierea de la link */
+    background: var(--blue);
+    color: #fff;
+    font-family: inherit;
+    font-size: .8rem;
+    font-weight: 600;
+    padding: 9px 22px;
+    border-radius: 20px;
+    transition: transform .15s, background .2s;
+}
+
+.pill:hover {
+    background: #17407a;
+    transform: translateY(-1px);
+}
+
+/*butonul e gri cat timp se trimite quiz-ul la server*/
+.pill:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+/*zona cu continut: ingusta si centrata, ca in design*/
+.content {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 5% 60px;
+}
+
+/*cutia alba (titlul quiz-ului si fiecare intrebare)*/
+.box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 20px rgba(40, 50, 110, .2);
+}
+
+/*nota mica de sub numele quiz-ului*/
+.note {
+    font-size: .75rem;
+    color: var(--text);
+    background: rgba(255, 255, 255, .75);
+    padding: 6px 12px;
+    border-radius: 10px;
+    width: fit-content;
+    margin: -8px 0 22px;
+}
+
+/*campul cu numele quiz-ului*/
+.quiz-name {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    padding: 4px 0;
+}
+
+.quiz-name::placeholder {
+    color: var(--muted);
+}
+
+/*randul de sus al unei intrebari: "Intrebarea 1:" + textul + X*/
+.q-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.q-label {
+    font-size: .9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/*campul cu textul intrebarii, cu linie punctata dedesubt (ca in design)*/
+.q-text {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    border-bottom: 1px dotted #aab2c5;
+    outline: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: .85rem;
+    color: var(--text);
+    padding: 4px 0;
+}
+
+.q-text:focus,
+.ans-text:focus {
+    border-bottom-color: var(--blue);
+}
+
+/*un raspuns: bulina + text + (corect) + X*/
+.ans {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+}
+
+/*bifa e in label, ca la click pe ea sa se selecteze checkbox-ul ascuns*/
+.dot-wrap {
+    display: flex;
+    cursor: pointer;
+}
+
+.dot-wrap input {
+    position: absolute;
+    opacity: 0;                        /* checkbox-ul real e ascuns, ramane functional */
+}
+
+/*bifa desenata de noi (patrat rotunjit): gri cand nu e selectata*/
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: #d9d9d9;
+    transition: background .2s;
+}
+
+/*bifa devine albastra pentru fiecare raspuns corect*/
+.dot-wrap input:checked + .dot {
+    background: var(--blue);
+}
+
+/*contur vizibil cand navighezi cu tastatura*/
+.dot-wrap input:focus-visible + .dot {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+/*campul cu textul raspunsului*/
+.ans-text {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    border-bottom: 1px solid #e1e4ec;
+    outline: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: .8rem;
+    color: var(--text);
+    padding: 3px 0;
+}
+
+.ans-text::placeholder,
+.q-text::placeholder {
+    color: var(--muted);
+}
+
+/*scrisul "(corect)", vizibil doar cand raspunsul e bifat*/
+.hint {
+    display: none;
+    font-size: .7rem;
+    font-weight: 600;
+    color: var(--blue);
+}
+
+.ans:has(input[type="checkbox"]:checked) .hint {
+    display: inline;
+}
+
+/*butoanele mici × (sterge raspuns / sterge intrebare)*/
+.remove {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.remove:hover {
+    color: var(--err);
+}
+
+/*daca nu mai poti sterge (minim 2 raspunsuri / 1 intrebare), butonul dispare*/
+.remove:disabled {
+    visibility: hidden;
+}
+
+/*butoanele + (adauga raspuns / adauga intrebare)*/
+.add-answer,
+.add-question {
+    border: 0;
+    background: transparent;
+    color: var(--blue);
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-answer {
+    font-size: 1.1rem;
+    padding: 0 2px;
+}
+
+.add-question {
+    display: block;
+    margin: 0 auto;
+    font-size: 1.8rem;
+}
+
+/*zona de jos: mesajul si butonul "Creeaza quiz", aliniate in dreapta*/
+.actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+/*mesajele de raspuns (alb, ca sa se citeasca pe fundalul colorat)*/
+.ok {
+    background: #fff;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+.ok.success {
+    color: #1c7a4c;
+}
+
+.ok.error {
+    color: var(--err);
+}
+
+/*ecrane mici*/
+@media (max-width: 600px) {
+    .topbar {
+        padding: 14px 16px;
+    }
+
+    .content {
+        padding: 28px 16px 40px;
+    }
+}

@@ -1,4 +1,3 @@
-
 const form = document.getElementById('form'); // formularul de logare
 const ok = document.getElementById('ok');     // paragraful pentru mesajul de succes
 
@@ -66,9 +65,18 @@ form.addEventListener('submit', async e => {
         ok.className = result.success ? 'ok success' : 'ok error';
         ok.hidden = false;
 
-        //golim formularul doar daca logarea a reusit
+        //daca logarea a reusit
         if (result.success) {
             form.reset();
+
+            //salvam id-ul si rolul utilizatorului, ca sa le folosim in celelalte pagini
+            localStorage.setItem('user', JSON.stringify({ id: result.id, rol: result.rol }));
+
+            //profesorul merge pe lista lui de quiz-uri (dupa 1 secunda, ca sa se vada mesajul)
+            if (result.rol === 'teacher') {
+                setTimeout(() => { window.location.href = 'quizzuri.html'; }, 1000);
+            }
+
         }
 
         console.log('Raspuns backend:', result);

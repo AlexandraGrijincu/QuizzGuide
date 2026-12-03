@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <!--face pagina responsive-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quiz-urile mele</title>
+    <!--incarcă fontul Inter-->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/quizzuri.css">
+</head>
+
+<body>
+<!--bara alba de sus: titlul si butoanele de navigare-->
+<header class="topbar">
+    <h1 class="brand">QuizzGuide</h1>
+    <nav class="nav">
+        <a href="quizzuri.html" class="pill">Acasă</a>
+        <a href="crearequizz.html" class="pill">Creează quiz</a>
+    </nav>
+</header>
+
+<main class="content">
+    <p class="statusmsg" id="statusmsg">Se încarcă quiz-urile...</p>
+
+    <!--aici pune js cardurile cu quiz-uri-->
+    <section class="grid" id="grid"></section>
+</main>
+
+<script src="../js/quizzuri.js"></script>
+</body>
+
+</html>

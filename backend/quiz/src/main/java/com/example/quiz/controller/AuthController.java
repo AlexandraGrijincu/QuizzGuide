@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
 
 @RestController 
 @RequestMapping("/auth")
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "http://localhost:63342")
 public class AuthController {
     private final UserRepository userRepository;
     public AuthController(UserRepository userRepository) {
@@ -58,6 +58,6 @@ public class AuthController {
             newUser.setPassword(request.getPassword());
             newUser.setRol(rol.toLowerCase());
             userRepository.save(newUser);
-            return new LoginResponse(true, "Inregistrare reusita", newUser.getRol(),0);
+            return new LoginResponse(true, "Inregistrare reusita", newUser.getRol(), newUser.getIdusers());
     }
 }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <!--face pagina responsive-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Creare quiz</title>
+    <!--incarcă fontul Inter-->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/crearequizz.css">
+</head>
+
+<body>
+<!--bara alba de sus: titlul si butoanele de navigare-->
+<header class="topbar">
+    <h1 class="brand">QuizzGuide</h1>
+    <nav class="nav">
+        <a href="quizzuri.html" class="pill">Acasă</a>
+        <a href="crearequizz.html" class="pill">Creează quiz</a>
+    </nav>
+</header>
+
+<main class="content">
+    <!--numele quizului-->
+    <section class="box">
+        <input type="text" id="quiz-name" class="quiz-name" placeholder="Nume quiz" maxlength="100">
+    </section>
+
+    <p class="note">Bifează unul sau mai multe răspunsuri corecte pentru fiecare întrebare.</p>
+
+    <!--aici pune js intrebarile (fiecare cu raspunsurile lui)-->
+    <div id="questions"></div>
+
+    <!--butonul + : adauga o intrebare noua-->
+    <button type="button" class="add-question" id="add-question" aria-label="Adaugă întrebare">+</button>
+
+    <!--mesajul de eroare/succes si butonul de salvare-->
+    <div class="actions">
+        <p class="ok" id="ok" hidden></p>
+        <button type="button" class="pill" id="create">Creează quiz</button>
+    </div>
+</main>
+
+<script src="../js/crearequizz.js"></script>
+</body>
+
+</html>
